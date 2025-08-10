@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Recursion Hypothesis — CVL Circus of Hope (Propionate Twist)</title>
+<meta name="description" content="Interactive prototype: Recursion Hypothesis integrated with Catalytic Void Logic (CVL) using Propionate Twists. Four tents = CVL stages. Type the All Power Speech, run twist-recursions, watch the speech morph and the spiral log grow." />
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060a;
+  --card:#0f0f14;
+  --muted:#9aa0a6;
+  --tw1:#ff6b6b; /* propionate foreground */
+  --cv2:#ffa94d; /* calcination */
+  --cv3:#6beaa7; /* precipitation */
+  --cv4:#7aa2ff; /* spatial healing */
+  --accent:#d5fffa;
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#07060a 0%, #0b0710 100%);color:var(--accent);font-family:Inter,system-ui,Arial;}
+.container{max-width:var(--maxw);margin:18px auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--tw1), #b06);display:grid;place-items:center;color:#04060a;font-weight:800;font-family:Inconsolata}
+.title{line-height:1}
+.title h1{margin:0;font-size:18px}
+.title p{margin:0;color:var(--muted);font-size:13px}
+.controls{display:flex;gap:10px;align-items:center}
+.btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--accent);cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--cv3),var(--cv4));color:#03101b;border:none}
+.grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.hint{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--accent);font-family:Inconsolata;font-size:14px}
+.input-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+.range{appearance:none;width:140px}
+.tents{display:flex;gap:10px;margin-top:16px}
+.tent{flex:1;padding:12px;border-radius:10px;color:#03060a;text-align:center;font-weight:700}
+.tent small{display:block;font-weight:400;margin-top:8px;color:var(--muted)}
+.tent.twist{background:linear-gradient(180deg,var(--tw1),#ffb3b3)}
+.tent.cv2{background:linear-gradient(180deg,var(--cv2),#ffd3a8)}
+.tent.cv3{background:linear-gradient(180deg,var(--cv3),#bff7df)}
+.tent.cv4{background:linear-gradient(180deg,var(--cv4),#cfe3ff)}
+.controls-compact{display:flex;gap:8px}
+.log-wrap{height:420px;overflow:auto;padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(255,255,255,0.03)}
+.spiral{position:relative;height:400px}
+.entry{padding:8px;margin:8px;border-radius:8px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.02);font-family:Inconsolata}
+.entry .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.entry .text{white-space:pre-wrap;font-size:13px}
+.twist-visual{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px}
+.twist-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.06);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+.footer{margin-top:14px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.spiral{height:260px}.log-wrap{height:260px}}
+</style>
+</head>
+<body>
+  <div class="container">
+      
+      
+      <img src="https://raw.githubusercontent.com/MysticWaveTech/Circus-of-hope/refs/heads/main/2025-08-10_14-10-38-259.jpg" style="width: 400px; height: 400px;"/>
+      
+      
+    <header>
+      <div class="brand">
+        <div class="logo">RH</div>
+        <div class="title">
+          <h1>Recursion Hypothesis — CVL Circus of Hope</h1>
+          <p>Propionate Twist integrated into Catalytic Void Logic • Recursion • Echoform</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="hint">Prototype UI</div>
+        <button class="btn" id="resetBtn">Reset</button>
+        <button class="btn primary" id="exportBtn">Export Log</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h3>All-Power Seed — type your speech</h3>
+        <textarea id="seed" placeholder="Type the All Power Speech here...">All Power is an empty idea until we speak it into a circle. Silence, speak, hand the last line to a stranger.</textarea>
+
+        <div class="input-row">
+          <label for="cycles" class="hint">Cycles</label>
+          <input id="cycles" type="number" value="3" min="1" max="50" style="width:80px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--accent)">
+          <label class="hint">Twist magnitude</label>
+          <input id="twistMag" type="range" min="1" max="12" value="5" class="range">
+          <label class="hint">Intensity</label>
+          <input id="intensity" type="range" min="1" max="10" value="5" class="range">
+          <div style="flex:1"></div>
+          <div class="controls-compact">
+            <button class="btn primary" id="runBtn">Run Twisted CVL</button>
+            <button class="btn" id="stepBtn">Step</button>
+          </div>
+        </div>
+
+        <div class="tents" aria-hidden="false">
+          <div class="tent twist">Propionate Twist<small>thread-forward twist — propagate & offset</small></div>
+          <div class="tent cv2">Calcination<small>burn away externals, intensify</small></div>
+          <div class="tent cv3">Precipitation<small>coalesce patterns, crystallise motifs</small></div>
+          <div class="tent cv4">Spatial healing<small>re-weave, reorder and settle</small></div>
+        </div>
+
+        <div style="margin-top:14px">
+          <label class="hint">Live preview (after last run):</label>
+          <div id="preview" class="manifesto" style="min-height:80px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--accent);font-family:Inconsolata"></div>
+          <div class="twist-visual" aria-hidden="true">
+            <div class="twist-dot" style="width:16px;height:16px;background:linear-gradient(90deg,var(--tw1),#ffa);border-radius:50%"></div>
+            <div class="twist-dot" style="width:10px;height:10px;background:linear-gradient(90deg,#ffa94d,#ffd3a8);opacity:0.9"></div>
+            <div class="twist-dot" style="width:8px;height:8px;background:linear-gradient(90deg,#6beaa7,#cfe3ff);opacity:0.8"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h3>Recursion Log — spiral history</h3>
+        <div class="log-wrap" id="logWrap">
+          <div id="logList"></div>
+        </div>
+        <div class="footer">Each run sends the speech through Propionate Twist then CVL stages. "Step" advances one stage at a time; "Run" completes cycles. Export the log to save a performance transcript.</div>
+      </aside>
+    </main>
+
+    <footer style="text-align:center;margin-top:18px;color:var(--muted)">
+      Built for your Recursion Hypothesis CVL — Propionate Twist edition. Make it perform.
+    </footer>
+  </div>
+
+<script>
+/*
+ Propionate Twist algorithm:
+ - preserves a 'thread' (short motif) that advances forward through the text
+ - rotates/offsets syllables and phrases rather than mirroring
+ - introduces predictable, tunable drift (magnitude) so recursion is spiral-forward
+
+ CVL stages remain: calcination, precipitation, spatial healing
+*/
+
+function extractMotifs(text){
+  // pick salient short motifs: repeated syllable-like clusters
+  const words = text.match(/\b\w{2,6}\b/g) || [];
+  const freq = {};
+  words.forEach(w=>{ const k=w.toLowerCase(); freq[k]=(freq[k]||0)+1; });
+  const sorted = Object.keys(freq).sort((a,b)=>freq[b]-freq[a]);
+  return sorted.slice(0,4);
+}
+
+function propionate_twist(text, magnitude){
+  // magnitude: how far to push the thread forward (1..12)
+  // strategy:
+  // 1) extract motifs, pick lead motif
+  // 2) tokenize into grapheme clusters approximated by characters
+  // 3) rotate segments forward by magnitude, inserting the motif as a moving anchor
+  const motifs = extractMotifs(text);
+  const lead = motifs[0] || text.slice(0,Math.min(4,text.length));
+  // split into sentences, then into segments
+  const sentences = text.split(/([.?!]+)/).filter(Boolean);
+  const newSentences = sentences.map((seg,i)=>{
+    // for each segment, shift characters forward by magnitude with wrap
+    let s = seg;
+    // avoid corrupting punctuation-only segments
+    if (/^[.?!]+$/.test(s)) return s;
+    // normalize spaces
+    s = s.replace(/\s+/g,' ');
+    const len = s.length;
+    const shift = Math.max(1, Math.round((magnitude * (i+1))/2)) % Math.max(1,len);
+    // rotate characters
+    const rotated = s.slice(-shift) + s.slice(0, len-shift);
+    // inject lead motif at a pseudo-random but deterministic position based on i
+    const pos = Math.min(rotated.length, Math.floor((rotated.length/3) * ((i%3)+1)));
+    const injected = rotated.slice(0,pos) + ' ' + lead + ' ' + rotated.slice(pos);
+    return injected;
+  });
+  // rejoin preserving punctuation order
+  let out = '';
+  for (let i=0;i<newSentences.length;i+=2){
+    out += (newSentences[i]||'').trim() + (newSentences[i+1]||'') + ' ';
+  }
+  return out.trim();
+}
+
+function cvl_calcination(text, intensity){
+  // scorch: selectively remove vowels, add scorch glyphs
+  return text.split('').map(ch=>{
+    if (/[aeiouAEIOU]/.test(ch) && Math.random() < intensity/12) return '';
+    if (/[bcdfghjklmnpqrstvwxyz]/i.test(ch) && Math.random() < intensity/18) return ch+ch;
+    return ch;
+  }).join('').replace(/\s{2,}/g,' ')+" ✶".repeat(Math.max(0,Math.floor(intensity/8)));
+}
+
+function cvl_precipitation(text, intensity){
+  // crystallize motifs by duplicating most common short tokens and compressing whitespace
+  const words = text.split(/(\s+)/);
+  const pool = text.match(/\b\w{3,}\b/g) || [];
+  const pick = pool.length ? pool[Math.floor(Math.random()*pool.length)] : null;
+  if (!pick) return text;
+  let out = '';
+  for (let i=0;i<words.length;i++){
+    out += words[i];
+    if (Math.random() < intensity/20 && words[i].trim() && Math.random()>0.6) out += ' '+pick;
+  }
+  return out.replace(/\s{2,}/g,' ').trim();
+}
+
+function cvl_spatial_healing(text, intensity){
+  // gentle smoothing: balance punctuation and reorder small fragments
+  const frags = text.split(/([,.;:!?])/).filter(Boolean);
+  // small shuffle
+  for (let i=0;i<Math.floor(intensity/4);i++){
+    const a = Math.floor(Math.random()*frags.length);
+    const b = Math.floor(Math.random()*frags.length);
+    [frags[a], frags[b]] = [frags[b], frags[a]];
+  }
+  return frags.join('').replace(/\s{2,}/g,' ').trim();
+}
+
+function runTwistCVL(text, magnitude, intensity){
+  const afterTwist = propionate_twist(text, magnitude);
+  const afterCalc = cvl_calcination(afterTwist, intensity);
+  const afterPre = cvl_precipitation(afterCalc, intensity);
+  const afterHeal = cvl_spatial_healing(afterPre, intensity);
+  return {twist:afterTwist,calcination:afterCalc,precipitation:afterPre,healing:afterHeal,final:afterHeal};
+}
+
+// UI
+const runBtn = document.getElementById('runBtn');
+const stepBtn = document.getElementById('stepBtn');
+const resetBtn = document.getElementById('resetBtn');
+const exportBtn = document.getElementById('exportBtn');
+const seedEl = document.getElementById('seed');
+const preview = document.getElementById('preview');
+const logList = document.getElementById('logList');
+
+let state = {
+  base: seedEl.value,
+  cycles: parseInt(document.getElementById('cycles').value,10)||3,
+  twistMag: parseInt(document.getElementById('twistMag').value,10)||5,
+  intensity: parseInt(document.getElementById('intensity').value,10)||5,
+  history: [],
+  stepping: false,
+  stepStage: 0,
+  currentText: seedEl.value
+};
+
+function renderPreview(text){ preview.textContent = text; }
+function appendLog(entry){
+  const div = document.createElement('div');
+  div.className = 'entry';
+  const meta = document.createElement('div'); meta.className='meta';
+  meta.textContent = `Cycle ${entry.cycle} • Stage: ${entry.stage}`;
+  const txt = document.createElement('div'); txt.className='text'; txt.textContent = entry.text;
+  div.appendChild(meta); div.appendChild(txt);
+  logList.insertBefore(div, logList.firstChild);
+}
+
+function runCycles(){
+  state.base = seedEl.value;
+  state.cycles = parseInt(document.getElementById('cycles').value,10)||3;
+  state.twistMag = parseInt(document.getElementById('twistMag').value,10)||5;
+  state.intensity = parseInt(document.getElementById('intensity').value,10)||5;
+  state.history = [];
+  state.currentText = state.base;
+  logList.innerHTML = '';
+
+  for (let c=1;c<=state.cycles;c++){
+    const res = runTwistCVL(state.currentText, state.twistMag, state.intensity);
+    appendLog({cycle:c,stage:'propionate twist',text:res.twist});
+    appendLog({cycle:c,stage:'calcination',text:res.calcination});
+    appendLog({cycle:c,stage:'precipitation',text:res.precipitation});
+    appendLog({cycle:c,stage:'spatial healing',text:res.healing});
+    state.currentText = res.final;
+  }
+  renderPreview(state.currentText);
+}
+
+function stepOnce(){
+  state.base = seedEl.value;
+  state.twistMag = parseInt(document.getElementById('twistMag').value,10)||5;
+  state.intensity = parseInt(document.getElementById('intensity').value,10)||5;
+  if (!state.stepping){ state.stepping = true; state.stepStage = 0; state.currentText = state.base; logList.innerHTML=''; }
+  const stageIndex = state.stepStage % 4;
+  const cycle = Math.floor(state.stepStage / 4) + 1;
+  let out;
+  if (stageIndex === 0) out = propionate_twist(state.currentText, state.twistMag);
+  if (stageIndex === 1) out = cvl_calcination(state.currentText, state.intensity);
+  if (stageIndex === 2) out = cvl_precipitation(state.currentText, state.intensity);
+  if (stageIndex === 3) out = cvl_spatial_healing(state.currentText, state.intensity);
+  const names = ['propionate twist','calcination','precipitation','spatial healing'];
+  appendLog({cycle:cycle,stage:names[stageIndex],text:out});
+  state.currentText = out;
+  renderPreview(state.currentText);
+  state.stepStage++;
+}
+
+runBtn.addEventListener('click',()=>{ runCycles(); state.stepping=false; });
+stepBtn.addEventListener('click',()=>{ stepOnce(); });
+resetBtn.addEventListener('click',()=>{ seedEl.value = 'All Power is an empty idea until we speak it into a circle. Silence, speak, hand the last line to a stranger.'; document.getElementById('cycles').value=3; document.getElementById('twistMag').value=5; document.getElementById('intensity').value=5; state = {base:seedEl.value, cycles:3, twistMag:5, intensity:5, history:[], stepping:false, stepStage:0, currentText:seedEl.value}; logList.innerHTML=''; renderPreview(seedEl.value); });
+
+exportBtn.addEventListener('click',()=>{
+  const nodes = Array.from(logList.querySelectorAll('.entry')).reverse();
+  let out = 'Recursion Hypothesis CVL Propionate Twist Log\n';
+  nodes.forEach(n=>{
+    const meta = n.querySelector('.meta').textContent;
+    const text = n.querySelector('.text').textContent;
+    out += `\\n${meta}\\n${text}\\n`;
+  });
+  const blob = new Blob([out],{type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'rh-cvl-twist-log.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// initial preview
+renderPreview(seedEl.value);
+</script>
+</body>
+</html>
